@@ -7,6 +7,27 @@
 
 export const blogPosts = [
   {
+    slug: 'hardening-docker-container-deployments-a-production-ready-guide',
+    title: "Hardening Docker Container Deployments: A Production-Ready Guide",
+    excerpt: "Learn how to secure your Docker container deployments from the kernel up. This practical guide covers rootless execution, read-only root filesystems, and minimal base images.",
+    date: 'December 22, 2026',
+    author: 'SecureStack Research Team',
+    readTime: "7 min read",
+    category: "Cloud & DevOps",
+    tags: ["Docker","Container Security","DevOps","Kubernetes"],
+    seoTitle: "Hardening Docker Container Deployments | SecureStack",
+    seoDesc: "Discover how to secure Docker container deployments in production. Learn best practices for rootless containers, minimal base images, and vulnerability scanning.",
+    keywords: "Docker security, container hardening, DevOps security, SecureStack",
+    content: `<h2>Introduction to Container Hardening</h2><p>Containerization has revolutionized how we build, ship, and run modern applications. However, containers share the host operating system's kernel, meaning a compromise inside a container can often lead to a full host compromise. At SecureStack Enterprise Solutions, we treat container security not as an afterthought, but as a foundational pillar of modern cloud architecture.</p><h2>1. Avoid Running as Root</h2><p>By default, Docker containers run as the root user inside the container namespace. If an attacker manages to break out of the application, they immediately gain root privileges on that container layer, making privilege escalation to the host trivial.</p><p>Always define a non-root user in your <code>Dockerfile</code>:</p><pre><code>FROM node:18-alpine
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+WORKDIR /app
+COPY --chown=appuser:appgroup . .
+USER appuser
+EXPOSE 3080
+CMD ["node", "server.js"]</code></pre><h2>2. Use Minimal Base Images</h2><p>Attack surfaces expand with every unnecessary package installed in your image. Avoid bloated base images like standard Ubuntu or Debian when a minimal alpine or distroless image will suffice. This reduces the number of pre-installed vulnerabilities (CVEs) present at runtime.</p><ul><li>Use <code>alpine</code> variants for lightweight environments.</li><li>Consider Google's <code>distroless</code> images for ultimate minimalism containing only your application and its runtime dependencies.</li></ul><h2>3. Implement Read-Only Root Filesystems</h2><p>To prevent malicious actors from writing malware, modifying binaries, or altering configuration files during a runtime exploit, mount the container's root filesystem as read-only. If your application needs to write temporary data, explicitly map a volume or tmpfs mount.</p><pre><code>docker run --read-only --tmpfs /app/tmp:rw,noexec,nosuid -d my-secure-app</code></pre><h2>4. Drop Unnecessary Linux Capabilities</h2><p>Docker grants a default set of Linux capabilities to containers. Many applications do not require capabilities like <code>NET_ADMIN</code>, <code>SYS_ADMIN</code>, or <code>CHOWN</code>. Drop all capabilities and selectively add back only what is strictly necessary.</p><pre><code>docker run --cap-drop=ALL --cap-add=NET_BIND_SERVICE -d my-secure-app</code></pre><h2>Conclusion and Next Steps</h2><p>Securing Docker deployments requires a layered defense approach, combining secure image building practices with strict runtime constraints. Don't leave your container infrastructure exposed to preventable exploits.</p><p>Need a comprehensive security audit of your cloud infrastructure or container pipelines? Visit us at <a href="https://securestack.co.zw">securestack.co.zw</a> to schedule a security consultation with our expert engineering team today.</p>`
+  },
+
+  {
     slug: 'architecting-resilient-web-applications-modern-best-practices-for-django-react',
     title: "Architecting Resilient Web Applications: Modern Best Practices for Django & React",
     excerpt: "Discover how to build scalable, maintainable, and secure web applications using Django and React while adhering to modern industry standards and robust security paradigms.",
